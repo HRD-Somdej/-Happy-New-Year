@@ -189,7 +189,7 @@ dialog::backdrop{background:#080620c4}
 </style>
 <dialog id="dlg" aria-label="รายละเอียดโต๊ะ"></dialog>
 <dialog id="menu" aria-label="ส่งออกและล้าง"><div class="dh"><h2>ส่งออก / ล้าง</h2><button data-a="close">ปิด</button></div>
-<div id="exp"><h3>ดาวน์โหลด</h3><div class="foot"><button data-a="print">ใบผังสำหรับพิมพ์ (HTML)</button><button data-a="csvT">ตารางแยกตามโต๊ะ (CSV)</button><button data-a="csvD">ตารางแยกตามฝ่าย (CSV)</button></div></div>
+<div id="exp"><h3>รายชื่อฝ่าย โต๊ะที่นั่ง และจำนวนคน</h3><div class="foot"><button id="xl" class="main" data-a="xl">ดาวน์โหลด Excel</button><button id="pdfx" class="main" data-a="pdfx">ดาวน์โหลด PDF</button></div><h3>ดาวน์โหลดแบบอื่น</h3><div class="foot"><button data-a="print">ใบผังสำหรับพิมพ์ (HTML)</button><button data-a="csvT">ตารางแยกตามโต๊ะ (CSV)</button><button data-a="csvD">ตารางแยกตามฝ่าย (CSV)</button></div></div>
 <h3>คัดลอก</h3><div class="foot"><button data-a="copy">คัดลอกรายการตามโต๊ะ</button></div>
 <h3>สำรองข้อมูล</h3><div class="foot"><button data-a="backup">ดาวน์โหลดไฟล์สำรอง (JSON)</button><button data-a="restore">นำเข้าไฟล์สำรอง</button><button id="seedB" data-a="seed" hidden>กลับไปใช้ข้อมูลที่ติดมากับเว็บ</button><input id="file" type="file" accept=".json,application/json" hidden></div><p style="color:var(--soft)">การนำเข้าจะแทนที่ข้อมูลที่มีอยู่ทั้งหมด</p>
 <h3>ล้างข้อมูล</h3><div class="foot"><button data-a="clear">เอาทุกคนออกจากโต๊ะ</button></div><p style="color:var(--soft)">จำนวนคนของแต่ละฝ่ายยังอยู่ และกด “เลิกทำ” ย้อนกลับได้</p><p id="ver" style="color:var(--soft)"></p></dialog>
@@ -202,7 +202,7 @@ dialog::backdrop{background:#080620c4}
    เว้นว่างไว้ = เก็บข้อมูลในเบราว์เซอร์เครื่องนี้เท่านั้น
    ตอนรันบน Apps Script ไม่ต้องใส่ ระบบเชื่อมกับชีตให้เอง */
 const API_URL='https://script.google.com/macros/s/AKfycbxQA7mT2kS91VOu3JkawxoTiGuwDVfemGe_450TzAO_ma8qm2mMTkbiq9z_4t_BU6Dd/exec';
-const VERSION='2.4.0';
+const VERSION='2.5.0';
 const NAMES=`ฝ่ายแพทยศาสตรศึกษาชั้นคลินิก
 สาขาเวชศาสตร์ครอบครัว
 สาขาเวชศาสตร์ป้องกัน แขนงอาชีวเวชศาสตร์
@@ -396,13 +396,13 @@ function layout(names){const RH=names?265:155,Y=800,P={},B=[],row=(y,x,a,n,rev)=
  for(let r=0;r<9;r++)row(yl+r*RH,L,r*6+1,6,r%2);          // 1–54 สนามเด็กเล่น
  row(yl+9*RH,L+ST,55,5,1);row(yl+10*RH,L+ST,60,5,0);       // 55–64 แถวละ 5 โต๊ะ
  for(let r=0;r<9;r++)row(yc+r*RH,C,65+r*4,4,r%2);          // 65–100 กลาง
- for(let r=0;r<12;r++)row(Y+r*RH,R,101+r*6,6,r%2);         // 101–172 ขวา
- const G=names?210:155;P[173]=[400,205];P[174]=[560,205];P[175]=[400,205+G];P[176]=[560,205+G]; // กรรมการ
+ for(let r=0;r<12;r++)row(Y+r*RH,R,101+r*6,6,r%2);         // 101–171 ขวา (ที่เดิมของ 172 เว้นว่าง)
+ const G=names?210:155;P[173]=[400,205];P[174]=[560,205];P[175]=[400,205+G];P[176]=[560,205+G];P[172]=[240,205+G/2]; // กรรมการ (172 อยู่หน้าโต๊ะ 173 กับ 175)
  P[177]=[790,110];P[178]=[945,110];P[179]=[1990,150];P[180]=[1330,names?800:860];P[181]=[1490,names?800:860]; // เวที, ไฟ รถสุขา, ผู้บริหาร
  const b=(x,y,w,h,t,c='')=>B.push([x,y,w,h,t,c]);
  b(1080,20,660,210,'เวที','stage');b(1080,230,660,170,'พื้นฟลอร์','dance');
  b(210,0,150,64,'ไฟ');b(500,0,150,64,'ไฟ');b(1840,0,160,70,'ไฟ');b(2090,0,160,70,'ไฟ');b(2340,0,160,70,'ไฟ');b(10,90,80,170,'ไฟ','v');b(10,300,80,170,'ไฟ','v');
- b(380,84,200,44,'กรรมการ','cap');b(767,0,200,44,'เวที','cap');b(2070,125,230,50,'ไฟ รถสุขา','cap');b(1132,names?828:884,112,76,'เครื่องดื่ม<br>VIP','drink');b(1250,names?680:740,320,46,'VIP ผู้บริหาร','cap');
+ b(300,84,200,44,'กรรมการ','cap');b(767,0,200,44,'เวที','cap');b(2070,125,230,50,'ไฟ รถสุขา','cap');b(1132,names?828:884,112,76,'เครื่องดื่ม<br>VIP','drink');b(1250,names?680:740,320,46,'VIP ผู้บริหาร','cap');
  b(10,names?640:590,640,names?80:110,'ทางเดินรถ','road');b(660,500,170,80,'ผังบอร์ด');b(840,500,330,80,'โต๊ะวางกล่องไข่');
  b(10,yl+2.5*RH,90,460,'เสาไฟ','v');b(PW-90,yl+2.5*RH,90,460,'เสาไฟ','v');
  const yp=yc+8*RH+(names?220:120);b(1110,yp,330,110,'เสาไฟกลาง');b(1450,yp,250,110,'คุมเครื่องเสียง');
@@ -466,7 +466,60 @@ function restore(txt){let j;try{j=JSON.parse(txt)}catch{}if(!j||typeof j.depts!=
  const tb=j.tables||{};for(const t in S.tables)if(!tb[t])ch.push(['tables',t,null]);for(const t in tb)if(/^\d+$/.test(t))ch.push(['tables',t,{label:String(tb[t].label||'').slice(0,40),...(tb[t].cap?{cap:int(tb[t].cap,1,30)}:{})}]);
  ch.push(['cfg','main',{n:int(j.cfg?.main?.n??181,1,300),cap:int(j.cfg?.main?.cap??8,1,30)}]);if(Array.isArray(j.cfg?.schedule?.items))ch.push(['cfg','schedule',{...j.cfg.schedule,pdf:S.cfg.schedule?.pdf||null}]);
  commit(ch);$('menu').close();toast(`นำเข้า ${ids.length} ฝ่ายแล้ว กด “เลิกทำ” เพื่อย้อนกลับ`)}
-const X={csvT:()=>save('ผังโต๊ะจีน_ตามโต๊ะ.csv',csv([['โต๊ะ','ชื่อเรียกโต๊ะ','ฝ่าย','จำนวนคน','ที่นั่งของโต๊ะ'],...occT().flatMap(t=>T[t].in.map(x=>[t,tname(t),x.name,x.n,T[t].cap]))])),
+
+/* ---------- ส่งออก Excel และ PDF: ฝ่าย โต๊ะ จำนวนคน ---------- */
+const TITLE='ผังโต๊ะจีน งานสังสรรค์ งานปีใหม่ 2570',HOSP='โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา';
+/* หนึ่งฝ่าย = {name,count,left,rows:[[เลขโต๊ะ, คน], ...]} ฝ่ายที่ไม่มีทั้งคนและโต๊ะไม่นำมาแสดง */
+const seatRows=()=>D.map(d=>({name:d.name,sum:Math.max(d.count,used(d)),left:Math.max(0,d.count-used(d)),rows:Object.entries(d.seats).map(([t,n])=>[+t,n])})).filter(d=>d.sum);
+const zipCRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return u=>{let c=-1;for(const b of u)c=t[(c^b)&255]^(c>>>8);return(c^-1)>>>0}})();
+function zip(files){const E=new TextEncoder,parts=[],dir=[];let off=0;const le=(...a)=>{const o=[];for(const[v,n]of a)for(let i=0;i<n;i++)o.push(v>>>(8*i)&255);return new Uint8Array(o)};
+ for(const[n,s]of files){const nm=E.encode(n),d=E.encode(s),h=[[20,2],[0x800,2],[0,2],[0,2],[0x5D96,2],[zipCRC(d),4],[d.length,4],[d.length,4],[nm.length,2],[0,2]];parts.push(le([0x04034b50,4],...h),nm,d);dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[off,4]),nm);off+=30+nm.length+d.length}
+ const dl=dir.reduce((s,x)=>s+x.length,0);return new Blob([...parts,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[dl,4],[off,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(){const X=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),col=i=>'ABCDEFG'[i];
+ // สไตล์: 0 ปกติ 1 หัวเรื่อง 2 หัวตาราง 3 ข้อความ 4 ตัวเลข 5 รอจัด 6 รวม(ข้อความ) 7 รวม(ตัวเลข)
+ const sheet=(head,w,rows,total)=>{let r=0;const line=(cs,ht)=>{r++;return`<row r="${r}"${ht?` ht="${ht}" customHeight="1"`:''}>${cs.map((c,i)=>c==null?'':typeof c[0]==='number'?`<c r="${col(i)}${r}" s="${c[1]}"><v>${c[0]}</v></c>`:c[2]?`<c r="${col(i)}${r}" s="${c[1]}"><f>${c[2]}</f><v>${c[0]}</v></c>`:`<c r="${col(i)}${r}" s="${c[1]}" t="inlineStr"><is><t xml:space="preserve">${X(c[0])}</t></is></c>`).join('')}</row>`};
+  const L=col(w.length-1),b=[line([[TITLE,1]],24),line([[HOSP+' · '+evLine().replace(/[\u00a0\u2060]/g,m=>m==='\u00a0'?' ':''),0]]),line(head.map(h=>[h,2]),22),...rows.map(x=>line(x))].join(''),last=r,t=line(total(last));
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${b}${t}</sheetData><autoFilter ref="A3:${L}${last}"/><mergeCells count="2"><mergeCell ref="A1:${L}1"/><mergeCell ref="A2:${L}2"/></mergeCells><pageMargins left="0.5" right="0.5" top="0.5" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;Cหน้า &amp;P / &amp;N</oddFooter></headerFooter></worksheet>`};
+ const a=[],num=n=>[n,4];seatRows().forEach((d,i)=>{for(const[t,n]of d.rows)a.push([num(i+1),[d.name,3],num(t),num(n),num(d.sum)]);if(d.left)a.push([num(i+1),[d.name,3],['ยังไม่ได้จัด',5],num(d.left),num(d.sum)])});
+ const c=[];for(const t in T)for(const x of T[t].in)c.push([num(+t),[tname(t),3],[x.name,3],num(x.n),num(T[t].n)]);
+ const sum=(k,R)=>R.reduce((s,x)=>s+x[k][0],0),f=(C,l)=>`SUBTOTAL(109,${C}4:${C}${l})`;
+ const s1=sheet(['ลำดับ','ฝ่าย','โต๊ะที่','จำนวนคน','รวมทั้งฝ่าย'],[8,62,13,17,14],a,l=>[['',6],['รวมทั้งหมด',6],['',6],[String(sum(3,a)),7,f('D',l)],['',6]]);
+ const s2=sheet(['โต๊ะที่','ชื่อเรียกโต๊ะ','ฝ่าย','จำนวนคน','รวมทั้งโต๊ะ'],[10,18,62,17,14],c,l=>[['',6],['',6],['รวมทั้งหมด',6],[String(sum(3,c)),7,f('D',l)],['',6]]);
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',ox=N+'officeDocument/2006/relationships',bd='<border><left style="thin"><color rgb="FFC9BFE6"/></left><right style="thin"><color rgb="FFC9BFE6"/></right><top style="thin"><color rgb="FFC9BFE6"/></top><bottom style="thin"><color rgb="FFC9BFE6"/></bottom><diagonal/></border>',al=(h,w)=>`<alignment horizontal="${h}" vertical="center"${w?' wrapText="1"':''}/>`,xf=(fo,fi,bo,a)=>`<xf numFmtId="0" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${a}</xf>`,ft=(sz,b,c)=>`<font>${b?'<b/>':''}<sz val="${sz}"/><color rgb="${c}"/><name val="TH Sarabun New"/></font>`,fl=c=>`<fill><patternFill patternType="solid"><fgColor rgb="${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+ return zip([['[Content_Types].xml',H+`<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+ ['_rels/.rels',H+`<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${ox}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',H+`<workbook xmlns="${N}spreadsheetml/2006/main" xmlns:r="${ox}"><sheets><sheet name="ตามฝ่าย" sheetId="1" r:id="rId1"/><sheet name="ตามโต๊ะ" sheetId="2" r:id="rId2"/></sheets><definedNames>${['ตามฝ่าย','ตามโต๊ะ'].map((n,i)=>`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${n}'!$A$3:$E$${3+(i?c:a).length}</definedName>`).join('')}${['ตามฝ่าย','ตามโต๊ะ'].map((n,i)=>`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${n}'!$3:$3</definedName>`).join('')}</definedNames></workbook>`],
+ ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${ox}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${ox}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${ox}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',H+`<styleSheet xmlns="${N}spreadsheetml/2006/main"><fonts count="5">${ft(14,0,'FF1C1440')}${ft(20,1,'FF2A1260')}${ft(14,1,'FFFFFFFF')}${ft(14,1,'FFB3151B')}${ft(14,1,'FF1C1440')}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fl('FF2A1260')}${fl('FFEFE9FF')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">${xf(0,0,0,al('left'))}${xf(1,0,0,al('left'))}${xf(2,2,1,al('center',1))}${xf(0,0,1,al('left',1))}${xf(0,0,1,al('center'))}${xf(3,0,1,al('center'))}${xf(4,3,1,al('left'))}${xf(4,3,1,al('center'))}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+ ['xl/worksheets/sheet1.xml',s1],['xl/worksheets/sheet2.xml',s2]])}
+/* PDF: ให้เบราว์เซอร์วาดตัวอักษรไทยลงภาพทีละหน้า แล้วประกอบเป็น PDF วรรณยุกต์จึงไม่ลอยหรือซ้อน */
+async function pdfTable(){const W=1654,H=2339,M=95,F='Sarabun,"Noto Sans Thai",Tahoma,sans-serif';
+ try{await Promise.all(['400 30px Sarabun','700 30px Sarabun','500 46px Mitr'].map(f=>document.fonts.load(f,'กA1')))}catch{}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),C=[M,M+95,M+1000,M+1170,M+1325,W-M],RH=50,TOP=330,END=H-120,mid=i=>(C[i]+C[i+1])/2;
+ const words=s=>typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(s)].map(w=>w.segment):[...s];
+ const wrap=(s,w)=>{const o=[''];for(const k of words(s)){if(x.measureText(o[o.length-1]+k).width>w&&o[o.length-1])o.push(k.trimStart());else o[o.length-1]+=k}return o};
+ const txt=(s,px,y,f,c='#1c1440',a='left')=>{x.font=f+' '+F;x.fillStyle=c;x.textAlign=a;x.textBaseline='middle';x.fillText(s,px,y)};
+ x.font='400 30px '+F;const G=seatRows().map((d,i)=>{const r=[...d.rows.map(([t,n])=>[String(t),n]),...(d.left?[['ยังไม่ได้จัด',d.left]]:[])],l=wrap(d.name,C[2]-C[1]-40);return{i:i+1,l,r,sum:d.sum,h:Math.max(r.length*RH,l.length*42+12)}});
+ const pages=[[]];let y=TOP;for(const g of G){if(y+g.h>END){pages.push([]);y=TOP}pages[pages.length-1].push(g);y+=g.h}
+ if(y+RH+10>END)pages.push([]);const all=G.reduce((s,g)=>s+g.sum,0),wait=seatRows().reduce((s,d)=>s+d.left,0),now=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),out=[];
+ for(let p=0;p<pages.length;p++){x.fillStyle='#fff';x.fillRect(0,0,W,H);x.font='500 46px Mitr,'+F;x.fillStyle='#2a1260';x.textAlign='left';x.textBaseline='middle';x.fillText(TITLE,M,110);txt(HOSP,M,166,'700 30px');txt(evLine(),M,210,'400 28px','#5b5280');
+  x.fillStyle='#2a1260';x.fillRect(M,TOP-64,W-2*M,64);['ลำดับ','ฝ่าย','โต๊ะที่','จำนวน (คน)','รวม (คน)'].forEach((h,i)=>txt(h,i===1?C[1]+20:mid(i),TOP-32,'700 29px','#fff',i===1?'left':'center'));
+  y=TOP;pages[p].forEach(g=>{if(g.i%2===0){x.fillStyle='#f6f2ff';x.fillRect(M,y,W-2*M,g.h)}
+   txt(g.i,mid(0),y+RH/2,'400 29px','#5b5280','center');g.l.forEach((s,k)=>txt(s,C[1]+20,y+RH/2+k*42,'700 30px'));
+   const rh=g.h/g.r.length;g.r.forEach(([t,n],k)=>{const cy=y+rh*k+(g.r.length>1?rh:RH)/2,w=t[0]==='ย';txt(t,mid(2),cy,(w?'700 25px':'700 32px'),w?'#b3151b':'#4a1a86','center');txt(n,mid(3),cy,'400 30px','#1c1440','center');if(k){x.fillStyle='#e2dcf5';x.fillRect(C[2],y+rh*k,C[4]-C[2],1.5)}});
+   txt(g.sum,mid(4),y+RH/2,'700 30px','#1c1440','center');y+=g.h;x.fillStyle='#b9aede';x.fillRect(M,y-1,W-2*M,2)});
+  if(p===pages.length-1){x.fillStyle='#ffe9b5';x.fillRect(M,y+8,W-2*M,RH+6);txt(`รวม ${G.length} ฝ่าย`+(wait?` (ยังไม่ได้จัดโต๊ะ ${wait} คน)`:''),C[1]+20,y+11+RH/2,'700 30px');txt(all.toLocaleString(),mid(4),y+11+RH/2,'700 32px','#1c1440','center')}
+  x.fillStyle='#b9aede';for(let i=0;i<C.length;i++)x.fillRect(C[i]-1,TOP-64,2,(pages[p].reduce((s,g)=>s+g.h,0))+64);
+  txt('พิมพ์เมื่อ '+now,M,H-62,'400 25px','#5b5280');txt(`หน้า ${p+1} / ${pages.length}`,W-M,H-62,'400 25px','#5b5280','right');
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));out.push(new Uint8Array(await b.arrayBuffer()))}
+ cv.width=cv.height=0;const E=new TextEncoder,buf=[],pos=[];let off=0;const w=s=>{const u=typeof s==='string'?E.encode(s):s;buf.push(u);off+=u.length},obj=(n,s,data)=>{pos[n]=off;w(`${n} 0 obj\n${s}\n`);if(data){w('stream\n');w(data);w('\nendstream\n')}w('endobj\n')},n=out.length;
+ w('%PDF-1.4\n%\u00e2\u00e3\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${n}/Kids[${out.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+ out.forEach((j,i)=>{const k=3+i*3,c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);obj(k+1,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>`,j);obj(k+2,`<</Length ${c.length}>>`,E.encode(c))});
+ const xr=off;w(`xref\n0 ${pos.length}\n0000000000 65535 f \n${pos.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${pos.length}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(buf,{type:'application/pdf'})}
+async function expRun(b,label,fn){if(!seatRows().length)return toast('ยังไม่มีข้อมูลให้ส่งออก');const was=b.textContent;b.disabled=true;b.textContent=label;try{await fn()}catch(e){console.error(e);toast('สร้างไฟล์ไม่สำเร็จ ลองอีกครั้ง')}b.disabled=false;b.textContent=was}
+const X={xl(b){return expRun(b,'กำลังสร้าง Excel…',()=>save('รายชื่อฝ่ายและโต๊ะที่นั่ง.xlsx',xlsx()))},pdfx(b){return expRun(b,'กำลังสร้าง PDF…',async()=>save('รายชื่อฝ่ายและโต๊ะที่นั่ง.pdf',await pdfTable()))},
+csvT:()=>save('ผังโต๊ะจีน_ตามโต๊ะ.csv',csv([['โต๊ะ','ชื่อเรียกโต๊ะ','ฝ่าย','จำนวนคน','ที่นั่งของโต๊ะ'],...occT().flatMap(t=>T[t].in.map(x=>[t,tname(t),x.name,x.n,T[t].cap]))])),
 csvD:()=>save('ผังโต๊ะจีน_ตามฝ่าย.csv',csv([['ฝ่าย','จำนวนคน','จัดแล้ว','ยังไม่ได้จัด','โต๊ะ (จำนวนคน)'],...D.map(d=>[d.name,d.count,used(d),d.count-used(d),Object.entries(d.seats).map(([t,n])=>`โต๊ะ ${t} (${n})`).join(', ')])])),
 print:()=>save('ผังโต๊ะจีน_สำหรับพิมพ์.html','<!DOC'+`TYPE html><html lang="th"><meta charset="utf-8"><title>ผังโต๊ะจีน งานสังสรรค์ งานปีใหม่ 2570</title><style>@page{size:A4;margin:12mm}body{font:12pt/1.45 Sarabun,"TH Sarabun New",Tahoma,sans-serif;color:#000}h1{font-size:20pt;margin:0 0 6mm}main{columns:2;column-gap:8mm}section{break-inside:avoid;border:1px solid #000;padding:3mm;margin:0 0 4mm}h2{font-size:14pt;margin:0 0 1mm}div{display:flex;justify-content:space-between;gap:4mm}table{width:100%;border-collapse:collapse;break-before:page}.plan{display:block;break-after:page}.plan svg{display:block;margin:auto}td,th{border-bottom:1px solid #999;padding:1.5mm;text-align:left;vertical-align:top}tr{break-inside:avoid}</style><div class="plan"><h1>ผังโต๊ะจีน งานสังสรรค์ งานปีใหม่ 2570</h1>${planSVG()}</div><h1>รายการตามโต๊ะ</h1><main>${occT().map(t=>`<section><h2>โต๊ะ ${t}${tname(t)?' · '+esc(tname(t)):''} (${T[t].n} คน)</h2>${T[t].in.map(x=>`<div><span>${esc(x.name)}</span><b>${x.n}</b></div>`).join('')}</section>`).join('')}</main><table><tr><th>ฝ่าย</th><th>คน</th><th>โต๊ะ (จำนวนคน)</th></tr>${D.filter(d=>d.count||used(d)).map(d=>`<tr><td>${esc(d.name)}</td><td>${d.count}</td><td>${Object.entries(d.seats).map(([t,n])=>`${t} (${n})`).join(', ')||'ยังไม่ได้จัด'}</td></tr>`).join('')}</table></html>`),
 copy:()=>navigator.clipboard.writeText(occT().map(t=>`โต๊ะ ${t}${tname(t)?' '+tname(t):''} (${T[t].n} คน)\n`+T[t].in.map(x=>`- ${x.name} ${x.n} คน`).join('\n')).join('\n\n')||'ยังไม่มีการจัดโต๊ะ').then(()=>toast('คัดลอกแล้ว'),()=>toast('คัดลอกไม่ได้ในเบราว์เซอร์นี้ ใช้ปุ่มดาวน์โหลดแทน'))};
@@ -517,8 +570,8 @@ function search(q){const w=q.trim().split(/\s+/).filter(Boolean).map(x=>norm(ALI
 /* พิมพ์ผิดเล็กน้อย: เทียบอักษรทีละคู่ */
 function near(q){q=norm(q);if(q.length<4)return[];const g=[];for(let i=0;i<q.length-1;i++)g.push(q.slice(i,i+2));return D.map(d=>{const n=norm(d.name);return{d,s:g.filter(x=>n.includes(x)).length/g.length}}).filter(x=>x.s>=.7).sort((a,b)=>b.s-a.s||a.d.name.length-b.d.name.length).slice(0,5).map(x=>x.d)}
 /* บอกตำแหน่งโต๊ะเป็นคำพูด อ้างอิงเมื่อหันหน้าเข้าหาเวที */
-function where(t){t=+t;if(t>=173&&t<=176)return'กลุ่มโต๊ะกรรมการ ด้านซ้ายของเวที';if(t===177||t===178)return'ข้างเวที ด้านซ้าย';if(t===179)return'ด้านขวาของเวที ชิดจุดไฟ';if(t===180||t===181)return'โต๊ะ VIP หน้าเวที ตรงกลาง';if(t>181)return'';
- const[a,b,z]=t<=64?[1,64,'โซนซ้าย ฝั่งสนามเด็กเล่น']:t<=100?[65,100,'โซนกลาง ฝั่งสนามบาสเก็ตบอล']:[101,172,'โซนขวา ฝั่งสนามเทนนิส'],P=layout(false).P,ys=new Set,row=[];
+function where(t){t=+t;if(t>=172&&t<=176)return'กลุ่มโต๊ะกรรมการ ด้านซ้ายของเวที';if(t===177||t===178)return'ข้างเวที ด้านซ้าย';if(t===179)return'ด้านขวาของเวที ชิดจุดไฟ';if(t===180||t===181)return'โต๊ะ VIP หน้าเวที ตรงกลาง';if(t>181)return'';
+ const[a,b,z]=t<=64?[1,64,'โซนซ้าย ฝั่งสนามเด็กเล่น']:t<=100?[65,100,'โซนกลาง ฝั่งสนามบาสเก็ตบอล']:[101,171,'โซนขวา ฝั่งสนามเทนนิส'],P=layout(false).P,ys=new Set,row=[];
  for(let i=a;i<=b;i++){ys.add(P[i][1]);if(P[i][1]===P[t][1])row.push(P[i][0])}
  return`${z}\nแถวที่ ${[...ys].sort((x,y)=>x-y).indexOf(P[t][1])+1} นับจากเวที โต๊ะที่ ${row.sort((x,y)=>x-y).indexOf(P[t][0])+1} จากซ้าย`}
 const plate=(t,n)=>`<div><span class="dish">${t}</span><span><b>${tname(t)?esc(tname(t)):'โต๊ะ '+t}</b>${n}</span></div>`;
