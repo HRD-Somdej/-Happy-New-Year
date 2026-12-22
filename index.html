@@ -31,7 +31,7 @@ header h1{font-size:clamp(22px,3vw,32px)}
 @media(max-width:759px){header{padding:8px 16px}#tabs{display:grid;grid-template-columns:1fr 1fr;padding:8px 16px;gap:8px}#tabs [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}#stats b{font-size:17px}#stats{flex-basis:100%;gap:0 14px;font-size:14px}#acts button{padding:4px 10px;font-size:15px}}
 </style>
 <header><h1>จัดโต๊ะจีนตามฝ่าย</h1><div id="stats"></div>
-<div id="acts"><button id="undo" data-a="undo">เลิกทำ</button><button id="auto" data-a="auto" class="main">จัดที่เหลืออัตโนมัติ</button><button id="more" data-a="more">ส่งออก / ล้าง</button></div>
+<div id="acts"><button id="undo" data-a="undo">เลิกทำ</button><button id="auto" data-a="auto" class="main">จัดที่เหลืออัตโนมัติ</button><button id="pinB" data-a="pin" hidden>ใส่รหัส</button><button id="more" data-a="more">ส่งออก / ล้าง</button></div>
 <div id="state" role="status">กำลังโหลดข้อมูล…</div></header>
 <div id="tabs"><button id="tabL" data-a="tab" data-v="list">ฝ่าย</button><button id="tabM" data-a="tab" data-v="map">ผังโต๊ะ</button></div>
 <style>
@@ -99,17 +99,18 @@ dialog::backdrop{background:#1d0506b0}
 <dialog id="menu" aria-label="ส่งออกและล้าง"><div class="dh"><h2>ส่งออก / ล้าง</h2><button data-a="close">ปิด</button></div>
 <div id="exp"><h3>ดาวน์โหลด</h3><div class="foot"><button data-a="print">ใบผังสำหรับพิมพ์ (HTML)</button><button data-a="csvT">ตารางแยกตามโต๊ะ (CSV)</button><button data-a="csvD">ตารางแยกตามฝ่าย (CSV)</button></div></div>
 <h3>คัดลอก</h3><div class="foot"><button data-a="copy">คัดลอกรายการตามโต๊ะ</button></div>
-<h3>สำรองข้อมูล</h3><div class="foot"><button data-a="backup">ดาวน์โหลดไฟล์สำรอง (JSON)</button><button data-a="restore">นำเข้าไฟล์สำรอง</button><input id="file" type="file" accept=".json,application/json" hidden></div><p style="color:var(--soft)">การนำเข้าจะแทนที่ข้อมูลที่มีอยู่ทั้งหมด</p>
+<h3>สำรองข้อมูล</h3><div class="foot"><button data-a="backup">ดาวน์โหลดไฟล์สำรอง (JSON)</button><button data-a="restore">นำเข้าไฟล์สำรอง</button><button id="seedB" data-a="seed" hidden>กลับไปใช้ข้อมูลที่ติดมากับเว็บ</button><input id="file" type="file" accept=".json,application/json" hidden></div><p style="color:var(--soft)">การนำเข้าจะแทนที่ข้อมูลที่มีอยู่ทั้งหมด</p>
 <h3>ล้างข้อมูล</h3><div class="foot"><button data-a="clear">เอาทุกคนออกจากโต๊ะ</button></div><p style="color:var(--soft)">จำนวนคนของแต่ละฝ่ายยังอยู่ และกด “เลิกทำ” ย้อนกลับได้</p><p id="ver" style="color:var(--soft)"></p></dialog>
-<dialog id="pinD" aria-label="ใส่รหัส"><div class="dh"><h2>ใส่รหัสเข้าใช้งาน</h2></div><form id="pinF" class="put"><label style="grid-column:1/3">รหัสที่ผู้ดูแลแจ้งให้<input id="pinI" type="password" autocomplete="current-password" required></label><button class="main">เข้าใช้งาน</button></form></dialog>
+<dialog id="pinD" aria-label="ใส่รหัส"><div class="dh"><h2>ใส่รหัสเข้าใช้งาน</h2></div><form id="pinF" class="put"><label style="grid-column:1/3">รหัสที่ผู้ดูแลแจ้งให้<input id="pinI" type="password" autocomplete="current-password" required></label><button class="main">เข้าใช้งาน</button></form><p><button data-a="viewOnly">ดูอย่างเดียว</button></p></dialog>
 <div id="toast" role="status" hidden></div>
+<script src="data.js"></script>
 <script>
 {
 /* ใช้เฉพาะตอนวางบน GitHub Pages: ใส่ URL ของ Apps Script ที่ลงท้ายด้วย /exec
    เว้นว่างไว้ = เก็บข้อมูลในเบราว์เซอร์เครื่องนี้เท่านั้น
    ตอนรันบน Apps Script ไม่ต้องใส่ ระบบเชื่อมกับชีตให้เอง */
-const API_URL='';
-const VERSION='1.2.0';
+const API_URL='https://script.google.com/macros/s/AKfycbxQA7mT2kS91VOu3JkawxoTiGuwDVfemGe_450TzAO_ma8qm2mMTkbiq9z_4t_BU6Dd/exec';
+const VERSION='1.3.0';
 const NAMES=`ฝ่ายแพทยศาสตรศึกษาชั้นคลินิก
 สาขาเวชศาสตร์ครอบครัว
 สาขาเวชศาสตร์ป้องกัน แขนงอาชีวเวชศาสตร์
@@ -200,7 +201,8 @@ const int=(v,a,b)=>Math.max(a,Math.min(b,Math.round(Number(v))||0)),clone=o=>o&&
 const COL=['#f7c948','#4fb7c9','#f08a5d','#8fcf8a','#c79be8','#f4a3bd','#6f9be8','#d9d36a','#b98c6b','#ffffff'];
 // S = แก้ไขล่าสุดในหน้า, R = ค่าที่เซิร์ฟเวอร์ยืนยันแล้ว
 const S={depts:{},tables:{},cfg:{}},R={depts:{},tables:{},cfg:{}};
-let ready=false,local=false,hist=[],Q={},flying=false,failed='',ver=0,qt,pin='';
+let ready=false,local=false,hist=[],Q={},flying=false,failed='',ver=0,qt,pin='',noAsk=false;
+const SEED=window.TOJEEN_DATA||null; // ข้อมูลที่ติดมากับหน้าเว็บ (data.js)
 try{pin=localStorage.getItem('tojeen-pin')||''}catch{}
 let ui={sel:null,t:'',n:'',q:'',f:'all',tab:'list',dlg:null,dd:'',dn:'',add:false,view:'plan',z:0,wide:false};
 
@@ -228,7 +230,7 @@ function commit(ch,noHist){ // ch: [[col,id,data|null],...]
 const GAS=()=>window.google?.script?.run;
 async function rpc(action,extra){const body=JSON.stringify({action,pin,...extra});
  const txt=GAS()?await new Promise((ok,no)=>GAS().withSuccessHandler(ok).withFailureHandler(no).api(body)):await(await fetch(API_URL,{method:'POST',body})).text();
- let r;try{r=JSON.parse(txt)}catch{throw{code:'net'}}if(!r.ok)throw{code:r.error};return r.state}
+ let r;try{r=JSON.parse(txt)}catch{throw{code:'access'}}if(!r.ok)throw{code:r.error};return r.state}
 function send(c,i){Q[c+'/'+i]=1;ver++;clearTimeout(qt);qt=setTimeout(pump,300)}
 async function pump(){if(flying||!Object.keys(Q).length)return;flying=true;
  const ks=Object.keys(Q),changes=ks.map(k=>{const p=k.indexOf('/'),c=k.slice(0,p),i=k.slice(p+1);return[c,i,clone(S[c][i])||null]});Q={};draw();
@@ -236,9 +238,10 @@ async function pump(){if(flying||!Object.keys(Q).length)return;flying=true;
   failed='';merge(st)}
  catch(e){for(const[c,i]of changes)if(!Q[c+'/'+i]){if(R[c][i])S[c][i]=clone(R[c][i]);else delete S[c][i]}hist=[];fail(e)}
  flying=false;if(Object.keys(Q).length)pump();draw()}
-function fail(e){const c=e?.code;if(c==='pin'){failed='ต้องใส่รหัสก่อนจึงจะใช้งานได้';askPin()}
- else if(c==='nopin')failed='Apps Script ยังไม่ได้ตั้งรหัส EDIT_PIN ดูวิธีตั้งใน README';
- else failed=ready?'บันทึกหรือโหลดไม่สำเร็จ ค่าที่ยังไม่ถูกบันทึกถูกย้อนกลับ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง':'ติดต่อ Google Sheets ไม่ได้ กำลังลองใหม่…'}
+function fail(e){const c=e?.code;if(c==='pin'){failed=pin?'รหัสไม่ถูกต้อง ใส่รหัสใหม่เพื่อแก้ไขข้อมูล':'ใส่รหัสเพื่อแก้ไขข้อมูล';ready=false;if(!noAsk)askPin()}
+ else if(c==='nopin')failed='Apps Script ยังไม่ได้ตั้งรหัส EDIT_PIN ดูวิธีตั้งใน วิธีติดตั้ง.txt';
+ else failed=ready?'บันทึกหรือโหลดไม่สำเร็จ ค่าที่ยังไม่ถูกบันทึกถูกย้อนกลับ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง':'ต่อ Apps Script ไม่ได้ ตรวจว่า Deploy ตั้ง Who has access เป็น Anyone';
+ if(!ready&&SEED&&!GAS())failed+=' · กำลังแสดงข้อมูล ณ '+(SEED.date||'')+' (ดูอย่างเดียว)'}
 function merge(st){for(const c in R){const m={};for(const i in st[c]||{})if(/^[\w-]{1,60}$/.test(i))m[i]=st[c][i];R[c]=m;
   const n=clone(m);for(const k in Q){const p=k.indexOf('/');if(k.slice(0,p)!==c)continue;const i=k.slice(p+1);if(S[c][i])n[i]=S[c][i];else delete n[i]}S[c]=n}}
 function askPin(){if(!$('pinD').open){$('pinI').value='';$('pinD').showModal()}}
@@ -344,6 +347,7 @@ function flush(){if(!pend||down)return;const a=document.activeElement,typing=a&&
  document.body.dataset.tab=ui.tab;$('tabL').setAttribute('aria-pressed',ui.tab==='list');$('tabM').setAttribute('aria-pressed',ui.tab==='map');
  drawMap();$('addF').hidden=!ui.add;$('addB').textContent=ui.add?'ปิด':'เพิ่มฝ่าย';
  document.querySelectorAll('#list input,#list .ed button,#right input,#dlg input,#dlg select,#dlg form button,#dlg .seat button,#addF input,#addF button,#auto,[data-a=clear]').forEach(e=>{if(!ready)e.disabled=true;else if(e.closest('#right,#addF,header,#menu'))e.disabled=false});
+ $('pinB').hidden=ready||!/รหัส(เพื่อ|ไม่|ใหม่)/.test(failed);$('seedB').hidden=!SEED||!local;
  $('undo').disabled=!ready||!hist.length;
  const s=$('state');s.className=failed?'bad':'';
  s.textContent=failed||(local?'บันทึกไว้เฉพาะในเบราว์เซอร์เครื่องนี้':!ready?'กำลังโหลดข้อมูล…':flying||Object.keys(Q).length?'กำลังบันทึก…':'บันทึกลง Google Sheets แล้ว');
@@ -370,7 +374,8 @@ copy:()=>navigator.clipboard.writeText(occT().map(t=>`โต๊ะ ${t}${tname(t
 /* ---------- การกด ---------- */
 function reveal(){const h=document.querySelector('#map .hit'),m=$('map');if(!h||!m.clientWidth)return;const a=h.getBoundingClientRect(),b=m.getBoundingClientRect();
  if(a.top<b.top||a.bottom>b.bottom||a.left<b.left||a.right>b.right)m.scrollTo(m.scrollLeft+a.left-b.left-(b.width-a.width)/2,m.scrollTop+a.top-b.top-(b.height-a.height)/2)}
-const A={view(b){ui.view=b.dataset.v;$('map').scrollTop=0;draw(true)},wide(){ui.wide=!ui.wide;draw(true)},
+$('pinD').addEventListener('cancel',()=>noAsk=true);
+const A={viewOnly(){noAsk=true;$('pinD').close()},pin(){noAsk=false;askPin()},seed(){const c=SEED;restore(JSON.stringify(c))},view(b){ui.view=b.dataset.v;$('map').scrollTop=0;draw(true)},wide(){ui.wide=!ui.wide;draw(true)},
  zoom(b){const k=+b.dataset.v,m=$('map'),o=ui.z||fitZ(),cx=(m.scrollLeft+m.clientWidth/2)/o,cy=(m.scrollTop+m.clientHeight/2)/o,oh=layout(o>=.7).H;
   ui.z=k?Math.max(.2,Math.min(1.3,o*k)):0;if(k>1&&ui.z>.55&&ui.z<.7)ui.z=.7;if(k<1&&ui.z<=fitZ())ui.z=0;pend=2;flush();const n=ui.z||fitZ();
   m.scrollLeft=cx*n-m.clientWidth/2;m.scrollTop=cy*layout(n>=.7).H/oh*n-m.clientHeight/2},...X,backup:()=>save('สำรองข้อมูลโต๊ะจีน.json',JSON.stringify({depts:Object.fromEntries(D.map(d=>[d.id,{name:d.name,count:d.count,seats:d.seats,order:d.order}])),tables:S.tables,cfg:{main:cfg()}},null,1)),restore(){$('file').click()},undo(){const h=hist.pop();if(h)commit(h,true)},auto:()=>auto(),auto1:b=>auto(b.dataset.id),more(){if(!$('menu').open)$('menu').showModal()},
@@ -395,7 +400,7 @@ document.addEventListener('change',e=>{const el=e.target,c=el.dataset.c,i=el.dat
  if(el.id==='cfgN'){const n=int(el.value,1,300),top=Math.max(0,...occT().map(Number));if(n<top)toast(`โต๊ะ ${top} ยังมีคนนั่ง ย้ายออกก่อนจึงจะลดได้`);commit([['cfg','main',{...cfg(),n:Math.max(n,top)}]])}
  if(el.id==='cfgC')commit([['cfg','main',{...cfg(),cap:int(el.value,1,30)}]])});
 document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.f;
- if(e.target.id==='pinF'){pin=$('pinI').value;try{localStorage.setItem('tojeen-pin',pin)}catch{}$('pinD').close();failed='กำลังตรวจรหัส…';draw();pull();return}
+ if(e.target.id==='pinF'){pin=$('pinI').value;try{localStorage.setItem('tojeen-pin',pin)}catch{}$('pinD').close();noAsk=false;failed='กำลังตรวจรหัส…';draw();pull();return}
  if(!ready)return;
  if(k==='put'){const d=dept(ui.sel),n=ui.n||Math.max(0,d.count-used(d));if(place(ui.sel,ui.t,n)){ui.t=ui.n=''}}
  if(k==='tput'){if(!ui.dd)return toast('เลือกฝ่ายก่อน');if(place(ui.dd,ui.dlg,ui.dn)){ui.dd=ui.dn=''}}
@@ -415,8 +420,11 @@ let mw=0;const mo=new ResizeObserver(()=>{const w=$('map').clientWidth;if(w&&w!=
 document.addEventListener('focusout',()=>setTimeout(flush,0));
 
 /* ---------- เริ่มทำงาน ---------- */
-function goLocal(){NAMES.forEach((name,i)=>base['d'+(i+1)]={name,count:0,seats:{},order:i});local=ready=true;try{Object.assign(S,JSON.parse(localStorage.getItem('tojeen'))||{})}catch{}draw(true)}
+const blank=o=>!o||!Object.values(o.depts||{}).some(d=>d.count||Object.keys(d.seats||{}).length);
+function useSeed(){for(const c of['depts','tables','cfg'])S[c]=clone(SEED[c]||{})}
+function goLocal(){NAMES.forEach((name,i)=>base['d'+(i+1)]={name,count:0,seats:{},order:i});local=ready=true;let o=null;try{o=JSON.parse(localStorage.getItem('tojeen'))}catch{}if(SEED&&blank(o))useSeed();else Object.assign(S,o||{});draw(true)}
 addEventListener('beforeunload',e=>{if(flying||Object.keys(Q).length)e.preventDefault()});
+if(SEED&&API_URL&&!GAS())useSeed();
 draw(true);
 if(GAS()||API_URL){pull();setInterval(()=>{if(!document.hidden&&!$('pinD').open)pull()},15000)}else goLocal();
 }

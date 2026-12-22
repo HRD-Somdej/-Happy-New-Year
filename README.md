@@ -1,23 +1,30 @@
-# จัดโต๊ะจีนตามฝ่าย (เวอร์ชัน 1.2.0)
+# จัดโต๊ะจีนตามฝ่าย (เวอร์ชัน 1.3.0)
 
-หน้าเว็บจัดผังโต๊ะจีนสำหรับ GitHub Pages เก็บข้อมูลใน Google Sheets ผ่าน Apps Script
+หน้าเว็บจัดผังโต๊ะจีนสำหรับ GitHub Pages
 
-## ติดตั้งครั้งแรก
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `index.html` | หน้าเว็บ (ใส่ลิงก์ Apps Script ที่ `API_URL` ไว้แล้ว) |
+| `data.js` | ข้อมูลที่จัดไว้แล้ว ณ 22 ธ.ค. 2569 |
 
-1. ติดตั้งฝั่ง Apps Script ให้เสร็จก่อน ตาม `วิธีติดตั้ง.txt` ในโฟลเดอร์ `apps-script` โดยตั้งรหัส `EDIT_PIN` และเลือก Who has access เป็น **Anyone** (ไม่ใช่ Anyone with Google account)
-2. เปิด `index.html` ด้วย Notepad หา `const API_URL='';` แล้วใส่ลิงก์ที่ลงท้ายด้วย `/exec` ระหว่างเครื่องหมาย `' '`
-3. สร้าง repository ใหม่ใน GitHub แล้วกด **Add file > Upload files** อัปโหลด `index.html` และ `README.md`
-4. เปิด **Settings > Pages** เลือก **Deploy from a branch** เลือก `main` และ `/ (root)` แล้วกด Save
-5. รอสักครู่ แล้วเปิดลิงก์ที่แสดงในหน้า Pages และใส่รหัส `EDIT_PIN`
+## ติดตั้งหรืออัปเดต
 
-ข้อมูลที่จัดไว้แล้วจะแสดงเองเมื่อใส่ `API_URL` เพราะดึงจาก Google Sheets ไม่ได้ฝังไว้ในไฟล์ชุดนี้ ถ้าไม่ใส่ `API_URL` จะเริ่มจากผังว่าง และข้อมูลจะอยู่เฉพาะในเบราว์เซอร์เครื่องนั้น
+1. ใน repository กด **Add file > Upload files** ลาก `index.html`, `data.js` และ `README.md` ไปวาง **ทั้งสามไฟล์ที่ชั้นนอกสุด** แล้วกด Commit
+2. ถ้ายังไม่เคยเปิด Pages: **Settings > Pages > Deploy from a branch** เลือก `main` และ `/ (root)`
+3. รอ 1-2 นาที เปิดเว็บแล้วกด Ctrl+F5
 
-## อัปเดตเวอร์ชัน
+## ข้อมูลที่แสดงมาจากไหน
 
-1. อัปเดตฝั่ง Apps Script ก่อน
-2. ใส่ `API_URL` เดิมลงใน `index.html` ของเวอร์ชันใหม่
-3. อัปโหลดทับไฟล์เดิมใน repository
+- **ต่อ Apps Script ได้:** แสดงและบันทึกข้อมูลจาก Google Sheets ทุกคนเห็นชุดเดียวกัน
+- **ต่อไม่ได้ หรือยังไม่ใส่รหัส:** แสดงข้อมูลจาก `data.js` แบบดูอย่างเดียว
+- **ลบลิงก์ใน `API_URL` ออก:** เริ่มจาก `data.js` และแก้ไขได้ แต่เก็บเฉพาะในเบราว์เซอร์เครื่องนั้น
 
-## ข้อห้าม
+## ต่อ Apps Script ไม่ได้
 
-อย่าใส่รหัส `EDIT_PIN` หรือไฟล์ข้อมูล `.json` ลงใน repository
+- ต้องตั้ง `EDIT_PIN` ใน Script Properties
+- **Deploy > Manage deployments** ต้องเป็น Execute as **Me** และ Who has access **Anyone** (ไม่ใช่ Anyone with Google account หรือเฉพาะองค์กร)
+- ถ้าบัญชีองค์กรไม่มีตัวเลือก Anyone หน้า GitHub จะดูได้อย่างเดียว ให้แก้ข้อมูลผ่านลิงก์ Apps Script แทน
+
+## ความเป็นส่วนตัว
+
+ใครเปิดเว็บหรือ repository นี้ได้ จะเห็นชื่อฝ่าย จำนวนคน และเลขโต๊ะใน `data.js` โดยไม่ต้องใส่รหัส ถ้าไม่ต้องการ อย่าอัปโหลด `data.js` และห้ามใส่ `EDIT_PIN` ลงใน repository
