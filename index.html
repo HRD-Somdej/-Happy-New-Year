@@ -114,6 +114,11 @@ body[data-page=wish] #home,body[data-page=wish] #admin,body:not([data-page=wish]
 #wW button{min-height:34px;padding:2px 12px;margin-top:8px;font-size:14px;background:#fff;color:#b3151b;border-color:#e0b7c6}
 #wW .new{animation:drop .7s cubic-bezier(.2,1.3,.5,1)}@keyframes drop{from{transform:translateY(-40px) rotate(-6deg);opacity:0}}
 @media(max-width:759px){.wi{grid-template-columns:minmax(0,1fr)}#wW{columns:2 150px;column-gap:12px}#wW li{padding:24px 12px 12px}}
+.wf{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}.wf small{flex:1}
+#wW .lk{margin:0;min-height:40px;min-width:56px;padding:2px 10px;border-radius:20px;background:#ffffffb8;border-color:#e7c3d6;color:#a3135a;font:500 16px Mitr,sans-serif;white-space:nowrap}#wW .lk[aria-pressed=true]{background:#fff;border-color:#e83a7c}#wW .lk:hover{border-color:#e83a7c}
+.lk i{display:inline-block;font:19px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;vertical-align:-2px}.lk.pop i{animation:heart .45s cubic-bezier(.2,1.6,.4,1)}@keyframes heart{0%{transform:scale(.4)}55%{transform:scale(1.55)}}
+@media(max-width:759px){.wf{flex-wrap:wrap}.wf small{flex:1 1 100%}#wW .lk{margin-inline-start:auto}}
+.vis{display:block;margin-top:4px;color:#fff;font:500 16px Mitr,sans-serif}.vis[hidden]{display:none}
 .foot2{background:#0b0824;color:#d9d2ff;text-align:center;padding:16px 20px;font-size:15px}
 #sch .day{background:#2a1260;color:#ffffff;border-radius:12px;padding:14px 18px;margin-bottom:16px}#sch .day b{display:block;font:500 20px Mitr,sans-serif;color:var(--gold)}
 #sch ol{list-style:none;margin:0;padding:0}
@@ -144,9 +149,10 @@ body[data-page=wish] #home,body[data-page=wish] #admin,body:not([data-page=wish]
 <div class="go"><button class="gold" data-a="sched">ดูกำหนดการ</button><button class="ghost" data-a="toPlan">ดูผังทั้งงาน</button><button class="ghost" data-a="toWish">คำอวยพรปีใหม่</button></div></section>
 <section id="res" aria-live="polite"></section>
 <section id="plan2"><div class="ph"><h2>ผังที่นั่ง<small id="psub">แตะที่โต๊ะเพื่อดูว่าเป็นของหน่วยงานใด</small></h2><div><button class="ghost" data-a="hzoom" data-v="0.7" aria-label="ย่อผัง">−</button><button class="ghost" data-a="hzoom" data-v="0">พอดีจอ</button><button class="ghost" data-a="hzoom" data-v="1.45" aria-label="ขยายผัง">+</button></div></div><div id="hmap" tabindex="-1"></div></section>
-<footer class="foot2">ผังโต๊ะจีน งานสังสรรค์ งานปีใหม่ 2570<span id="stamp"></span></footer></div>
+<footer class="foot2">ผังโต๊ะจีน งานสังสรรค์ งานปีใหม่ 2570<span id="stamp"></span><span class="vis" hidden></span></footer></div>
 <div id="wishP"><div class="wh"><div class="wd l" id="wGl"></div><div class="wd r" id="wGr"></div><div class="wt"><button class="ghost" data-a="toHome">กลับหน้าค้นหาโต๊ะ</button><button id="wAd" class="ghost" data-a="toAdmin" hidden>หน้าผู้ดูแล</button></div><h2>คำอวยพรปีใหม่</h2><p class="sub">งานสังสรรค์ งานปีใหม่ 2570</p><p class="pol"><span>โปรดส่งต่อความรัก</span> <span>ความปรารถนาดีให้กัน</span> <span>ด้วยถ้อยคำสุภาพ</span></p></div>
 <section id="wish"><div class="wi"><div class="wl"><h2>เขียนคำอวยพร</h2><form id="wF" novalidate><label for="w_from">จาก (ชื่อหรือหน่วยงาน)</label><input id="w_from" maxlength="60" autocomplete="name"><label for="w_to">ถึง (ไม่ใส่ก็ได้)</label><input id="w_to" maxlength="60" placeholder="เช่น ทีมห้องผ่าตัด"><label for="w_text">คำอวยพร <span id="wC">0/200</span></label><textarea id="w_text" maxlength="200" rows="4"></textarea><div id="wEm" role="group" aria-label="แทรกอิโมจิ"><button type="button" aria-label="แทรก 🎉">🎉</button><button type="button" aria-label="แทรก 🎊">🎊</button><button type="button" aria-label="แทรก 🥳">🥳</button><button type="button" aria-label="แทรก 🎆">🎆</button><button type="button" aria-label="แทรก ✨">✨</button><button type="button" aria-label="แทรก 🌟">🌟</button><button type="button" aria-label="แทรก 🐐">🐐</button><button type="button" aria-label="แทรก 🐏">🐏</button><button type="button" aria-label="แทรก ❤️">❤️</button><button type="button" aria-label="แทรก 💖">💖</button><button type="button" aria-label="แทรก 💐">💐</button><button type="button" aria-label="แทรก 🌸">🌸</button><button type="button" aria-label="แทรก 🌻">🌻</button><button type="button" aria-label="แทรก 🙏">🙏</button><button type="button" aria-label="แทรก 😊">😊</button><button type="button" aria-label="แทรก 😄">😄</button><button type="button" aria-label="แทรก 😍">😍</button><button type="button" aria-label="แทรก 🤗">🤗</button><button type="button" aria-label="แทรก 😘">😘</button><button type="button" aria-label="แทรก 👏">👏</button><button type="button" aria-label="แทรก 💪">💪</button><button type="button" aria-label="แทรก 👍">👍</button><button type="button" aria-label="แทรก 🍀">🍀</button><button type="button" aria-label="แทรก 🌈">🌈</button><button type="button" aria-label="แทรก ☀️">☀️</button><button type="button" aria-label="แทรก 🎁">🎁</button><button type="button" aria-label="แทรก 🎂">🎂</button><button type="button" aria-label="แทรก 🎶">🎶</button><button type="button" aria-label="แทรก 🧧">🧧</button><button type="button" aria-label="แทรก 💰">💰</button><button type="button" aria-label="แทรก 🍊">🍊</button><button type="button" aria-label="แทรก 🎈">🎈</button></div><button id="wB" class="gold">ส่งคำอวยพร</button><p id="wS" role="status"></p><p class="wn">ทุกคนที่เปิดเว็บนี้จะเห็นข้อความ โปรดไม่ใส่ข้อมูลส่วนตัวหรือข้อมูลผู้ป่วย</p></form></div><div class="wr"><p id="wN"></p><p id="wE" class="hint">กำลังโหลดคำอวยพร…</p><ul id="wW"></ul><button id="wMore" class="ghost" data-a="wishMore" hidden>ดูเพิ่มเติม</button></div></div></section>
+<footer class="foot2">ผังโต๊ะจีน งานสังสรรค์ งานปีใหม่ 2570<span class="vis" hidden></span></footer>
 </div>
 <dialog id="sch" aria-label="กำหนดการ"></dialog><dialog id="sed" aria-label="แก้ไขกำหนดการ"></dialog>
 <div id="admin">
@@ -240,7 +246,7 @@ dialog::backdrop{background:#080620c4}
    เว้นว่างไว้ = เก็บข้อมูลในเบราว์เซอร์เครื่องนี้เท่านั้น
    ตอนรันบน Apps Script ไม่ต้องใส่ ระบบเชื่อมกับชีตให้เอง */
 const API_URL='https://script.google.com/macros/s/AKfycbxQA7mT2kS91VOu3JkawxoTiGuwDVfemGe_450TzAO_ma8qm2mMTkbiq9z_4t_BU6Dd/exec';
-const VERSION='2.7.0';
+const VERSION='2.8.0';
 const NAMES=`ฝ่ายแพทยศาสตรศึกษาชั้นคลินิก
 สาขาเวชศาสตร์ครอบครัว
 สาขาเวชศาสตร์ป้องกัน แขนงอาชีวเวชศาสตร์
@@ -619,10 +625,18 @@ const goats=(()=>{const G=[$('gA'),$('gB')].map((el,i)=>({el,y:el.querySelector(
  return{cross,jump(el){const n=G.findIndex(g=>g.s===el);if(cross(n<0?turn:n)){turn=n<0?1-turn:1-n;plan(8000)}}}})();
 
 /* ---------- คำอวยพรปีใหม่ ---------- */
+/* ---------- หัวใจให้คำอวยพร และตัวนับผู้เข้าชม ---------- */
+let MY=new Set,likeBusy=new Set;
+const lkH=w=>{const on=MY.has(w.id);return`<button class="lk" data-a="like" data-id="${esc(w.id)}" aria-pressed="${on}" aria-label="${on?'ยกเลิกถูกใจ':'ถูกใจ'} ตอนนี้ ${w.n||0} คน"><i>${on?'❤️':'🤍'}</i> ${w.n||0}</button>`};
+function likeSet(w,on,n){on?MY.add(w.id):MY.delete(w.id);w.n=Math.max(0,n);const b=[...document.querySelectorAll('#wW .lk')].find(b=>b.dataset.id===w.id),had=b&&document.activeElement===b;if(b){b.outerHTML=lkH(w);const c=[...document.querySelectorAll('#wW .lk')].find(b=>b.dataset.id===w.id);if(on)c.classList.add('pop');if(had)c.focus({preventScroll:true})}wKey=wishKey()}
+async function likeTap(id){const w=WL.find(x=>x.id===id);if(!w||likeBusy.has(id))return;const on=!MY.has(id),was=w.n||0;likeBusy.add(id);likeSet(w,on,was+(on?1:-1));
+ try{const n=await likePut(id,on),c=WL.find(x=>x.id===id);if(c&&n!=null)likeSet(c,on,n)}catch(e){const c=WL.find(x=>x.id===id);if(c)likeSet(c,!on,was);toast({gone:'คำอวยพรนี้ถูกลบไปแล้ว',ro:'บัญชีนี้ดูได้อย่างเดียว ยังกดหัวใจไม่ได้'}[e?.code]||'กดหัวใจไม่สำเร็จ ลองอีกครั้ง')}likeBusy.delete(id)}
+function visShow(p,v){for(const e of document.querySelectorAll('.vis')){e.textContent=`ผู้เข้าชม ${p.toLocaleString()} คน · เปิดดู ${v.toLocaleString()} ครั้ง`;e.hidden=false}}
 let WL=[],wMax=24,wState='load',wKey='',wBusy=false,wLast=0;
 const wTime=ms=>ms?new Date(ms).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.':'';
-function wishDraw(){const k=JSON.stringify([WL,wMax,wState,ready]);if(k===wKey)return;wKey=k;
- $('wW').innerHTML=WL.slice(0,wMax).map(w=>{let h=0;for(const c of w.id+w.text)h=(h*31+c.charCodeAt(0))>>>0;return`<li class="k${h%5}" style="--r:${(h%5-2)*.55}deg">${w.to?`<b>ถึง ${esc(w.to)}</b>`:''}<p>${esc(w.text)}</p><small>จาก ${esc(w.from)}<time>${wTime(w.at)}</time></small>${ready&&w.id?`<button data-a="wishRm" data-id="${esc(w.id)}">ลบ</button>`:''}</li>`}).join('');
+const wishKey=()=>JSON.stringify([WL,wMax,wState,ready,[...MY]]);
+function wishDraw(){const k=wishKey();if(k===wKey)return;wKey=k;
+ $('wW').innerHTML=WL.slice(0,wMax).map(w=>{let h=0;for(const c of w.id+w.text)h=(h*31+c.charCodeAt(0))>>>0;return`<li class="k${h%5}" style="--r:${(h%5-2)*.55}deg">${w.to?`<b>ถึง ${esc(w.to)}</b>`:''}<p>${esc(w.text)}</p><div class="wf"><small>จาก ${esc(w.from)}<time>${wTime(w.at)}</time></small>${w.id&&w.n!=null?lkH(w):''}</div>${ready&&w.id?`<button data-a="wishRm" data-id="${esc(w.id)}">ลบ</button>`:''}</li>`}).join('');
  const m={load:'กำลังโหลดคำอวยพร…',off:'ขณะนี้ยังเปิดรับคำอวยพรไม่ได้ โปรดลองใหม่ภายหลัง'}[wState]||(WL.length?'':'ยังไม่มีคำอวยพร เป็นคนแรกที่ส่งความสุขให้เพื่อนร่วมงานได้เลย');$('wE').textContent=m;$('wE').hidden=!m;
  $('wMore').hidden=WL.length<=wMax;$('wN').textContent=WL.length?`${WL.length.toLocaleString()} คำอวยพร`:''}
 /* แทรกอิโมจิตรงตำแหน่งเคอร์เซอร์ โดยไม่ทำให้แป้นพิมพ์มือถือเด้งขึ้นหรือหุบลง */
@@ -645,12 +659,17 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='wF')return;e.prev
 try{$('w_from').value=localStorage.getItem('tojeen-from')||''}catch{}
 let wAt=0,wSee=false,wUser=Date.now();
 const wLocal=()=>local||!(GASX||API_URL);
+try{MY=new Set(JSON.parse(localStorage.getItem('tojeen-likes')||'[]'))}catch{}
+async function likePut(id,on){const keep=()=>{try{localStorage.setItem('tojeen-likes',JSON.stringify([...MY].slice(-1000)))}catch{}};if(wLocal()){localStorage.setItem('tojeen-wishes',JSON.stringify(WL));keep();return null}const r=await rpc('like',{id,on});keep();return r.n}
+/* นับหนึ่งคนต่อหนึ่งเบราว์เซอร์ และหนึ่งครั้งต่อการเปิดหนึ่งแท็บ (รีเฟรชไม่นับเพิ่ม) */
+async function visitRun(){if(wLocal())return;let first=false,count=false;try{first=!localStorage.getItem('tojeen-visit');count=!sessionStorage.getItem('tojeen-visit')}catch{}
+ try{const r=await rpc('visit',{first,count});try{localStorage.setItem('tojeen-visit','1');sessionStorage.setItem('tojeen-visit','1')}catch{}visShow(r.people,r.views)}catch{}}
 async function wishPull(){if(document.hidden||Date.now()-wAt<15000)return;wAt=Date.now();try{WL=wLocal()?JSON.parse(localStorage.getItem('tojeen-wishes')||'[]'):(await rpc('wishes')).wishes;wState='ok'}catch{if(!WL.length)wState='off'}wishDraw()}
-async function wishPut(w){if(wLocal()){WL=[{...w,id:'w'+Date.now().toString(36),at:Date.now()},...WL].slice(0,300);localStorage.setItem('tojeen-wishes',JSON.stringify(WL));return}WL=(await rpc('wish',{wish:w})).wishes;wAt=Date.now()}
+async function wishPut(w){if(wLocal()){WL=[{...w,id:'w'+Date.now().toString(36),at:Date.now(),n:0},...WL].slice(0,300);localStorage.setItem('tojeen-wishes',JSON.stringify(WL));return}WL=(await rpc('wish',{wish:w})).wishes;wAt=Date.now()}
 async function wishDel(id){if(wLocal()){WL=WL.filter(w=>w.id!==id);localStorage.setItem('tojeen-wishes',JSON.stringify(WL));return}WL=(await rpc('delWish',{id})).wishes;wAt=Date.now()}
 // โหลดเมื่อเลื่อนมาเห็นบอร์ดเท่านั้น และหยุดถามเมื่อไม่มีคนใช้เกิน 5 นาที
 for(const e of['pointerdown','keydown','wheel','touchmove'])addEventListener(e,()=>wUser=Date.now(),{passive:true});
-const wio=new IntersectionObserver(x=>{wSee=x[0].isIntersecting;if(wSee)wishPull()});wio.observe($('wish'));
+const wio=new IntersectionObserver(x=>{wSee=x[x.length-1].isIntersecting;if(wSee)wishPull()});wio.observe($('wish'));
 setInterval(()=>{if(wSee&&Date.now()-wUser<3e5&&ui.page==='wish'&&!wBusy)wishPull()},40000);
 
 /* ---------- หน้าหลัก: ค้นหาโต๊ะ ---------- */
@@ -728,7 +747,7 @@ function sedClose(){if(sd&&JSON.stringify(sd)!==sdWas){sdWas=JSON.stringify(sd);
 $('sch').addEventListener('close',()=>{$('sch').querySelectorAll('canvas').forEach(c=>c.width=c.height=0);$('sch').textContent=''});
 $('sed').addEventListener('cancel',e=>{e.preventDefault();sedClose()});
 $('hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();$('res').scrollIntoView()}});
-const H={goat(b){goats.jump(b.closest('.gt'))},toWish(){go('wish')},wishMore(){wMax+=48;wishDraw()},wishAdmin(){go('wish')},async wishRm(b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='กดอีกครั้งเพื่อลบ';return}b.disabled=true;try{await wishDel(b.dataset.id);toast('ลบคำอวยพรแล้ว')}catch{toast('ลบไม่สำเร็จ ลองอีกครั้ง')}wKey='';wishDraw()},hsel(b){hs.id=b.dataset.id;hs.t=null;pend=2;flush();toPlan()},toPlan,
+const H={goat(b){goats.jump(b.closest('.gt'))},toWish(){go('wish')},wishMore(){wMax+=48;wishDraw()},wishAdmin(){go('wish')},like(b){likeTap(b.dataset.id)},async wishRm(b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='กดอีกครั้งเพื่อลบ';return}b.disabled=true;try{await wishDel(b.dataset.id);toast('ลบคำอวยพรแล้ว')}catch{toast('ลบไม่สำเร็จ ลองอีกครั้ง')}wKey='';wishDraw()},hsel(b){hs.id=b.dataset.id;hs.t=null;pend=2;flush();toPlan()},toPlan,
  htable(b){const t=b.dataset.t;hs.id=null;hs.t=t;hs.q=$('hq').value='';draw(true);const o=T[t];toast(`โต๊ะ ${t}${tname(t)?' '+tname(t):''}: ${o.in.map(x=>`${x.name} ${x.n} คน`).join(', ')||'ยังว่าง'}`)},
  hzoom(b){zoomIn($('hmap'),+b.dataset.v,()=>hs.z||homeFit(),v=>hs.z=v,homeFit)},
  sched(){$('sch').innerHTML=schedH();$('sch').classList.toggle('wide',!!S.cfg.schedule?.pdf);$('sch').showModal();if(S.cfg.schedule?.pdf)pdfShow()},pdfPick(){if(!pdfBusy)$('pdfF').click()},
@@ -737,7 +756,7 @@ const H={goat(b){goats.jump(b.closest('.gt'))},toWish(){go('wish')},wishMore(){w
  sedOpen(){const s=S.cfg.schedule||{};pdfMsg='';sd={date:s.date||EVENT.date,time:s.time||EVENT.time,place:s.place||EVENT.place,items:clone(s.items||[])};sdWas=JSON.stringify(sd);sedDraw();$('sed').showModal()},
  sedClose,sedAdd(){sd.items.push({time:'',title:'',note:''});sedDraw();$('sd_t'+(sd.items.length-1)).focus()},sedDel(b){sd.items.splice(+b.dataset.i,1);sedDraw()},
  sedMv(b){const i=+b.dataset.i,j=i+ +b.dataset.v,a=sd.items;[a[i],a[j]]=[a[j],a[i]];sedDraw()}};
-function show(p){ui.page=p;if(p!=='admin')ui.dlg=null;if(p==='wish')$('wishP').scrollTop=0;hkey='';draw(true);setTimeout(sky.wake,60)}
+function show(p){ui.page=p;if(p!=='admin')ui.dlg=null;if(p==='wish'){$('wishP').scrollTop=0;wishPull()}hkey='';draw(true);setTimeout(sky.wake,60)}
 function setHash(p){if(!GASX)try{const h={admin:'#admin',wish:'#wishes'}[p]||'#home';if(location.hash!==h)location.hash=h}catch{}}
 
 function reveal(m=$('map')){const h=m.querySelector('.hit');if(!h||!m.clientWidth)return;const a=h.getBoundingClientRect(),b=m.getBoundingClientRect();
@@ -799,7 +818,7 @@ if(SEED&&API_URL&&!GASX){useSeed();loaded=true;offline=true}
 draw(true);
 const want=h=>{const p={admin:'admin',wishes:'wish'}[h]||'home';if(p===ui.page)return;if(p==='admin'){go('admin')}else show(p)};
 if(!GASX&&location.hash==='#wishes')show('wish');
-if(GASX||API_URL){pull().then(()=>{if(GASX)google.script.url?.getLocation(l=>want(l.hash));else want(location.hash.slice(1))});
+if(GASX||API_URL){setTimeout(visitRun,1500+Math.random()*2500);pull().then(()=>{if(GASX)google.script.url?.getLocation(l=>want(l.hash));else want(location.hash.slice(1))});
  setInterval(()=>{if(!document.hidden&&ui.page==='admin'&&Date.now()-polled>=(Date.now()-user<3e5?19000:12e4))pull()},5000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>3e5)pull()})}
 else{goLocal();want(location.hash.slice(1))}
